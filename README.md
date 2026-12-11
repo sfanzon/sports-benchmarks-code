@@ -1,58 +1,65 @@
-# Quantifying reasonable performance expectations in (non-traditional) sports
+# Quantifying reasonable performance expectations in (non-traditional) sports <!-- omit in toc -->
 
-This [GitHub repository](https://github.com/sfanzon/sports-benchmarks-code) contains the complete replication package accompanying
-the paper:
+
+This repository contains the code and data needed to reproduce the computational
+results of the paper below.
 
 > Fry, J., Stevenson, F., Fanzon, S., Serbera, J.-P., & Smales, T. (forthcoming).
 > *Quantifying reasonable performance expectations in (non-traditional) sports*.
 
 [Read the paper](PAPER_URL).
 
-The computational results of the paper are reproduced using R in a Quarto
-notebook written by Silvio Fanzon and John Fry.
+The paper uses probabilistic models to benchmark performance in the Chess
+Candidates Tournament and the NCAA cross-country championships. It also
+examines how competition formats and scoring rules affect the relationship
+between teammates’ performances.
+
+The code is written in [R](https://www.r-project.org/) and the analysis is
+presented in a [Quarto](https://quarto.org/) notebook that brings together text,
+code and results.
 
 - [Rendered notebook](https://www.silviofanzon.com/sports-benchmarks-code/)
 - [Quarto notebook source](analysis.qmd)
 
-The repository also contains standalone R scripts, empirical data and
-high-resolution figures. See the sections below for the repository
-structure and instructions for reproducing the analysis.
+## Index <!-- omit in toc -->
+
+- [Code, data and figures](#code-data-and-figures)
+  - [Notebook guide](#notebook-guide)
+  - [Data](#data)
+  - [R scripts and figure outputs](#r-scripts-and-figure-outputs)
+- [Running the notebook](#running-the-notebook)
+- [Licence and attribution](#licence-and-attribution)
+
+## Code, data and figures
+
+This GitHub repository contains:
+
+- **Data:** CSV files containing the data reported in Tables 1–3 and 5 of the
+  paper, described in notebook.
+- **R notebook:** code reproducing Figures 1–3 and Tables 4–5 of the paper, together with additional rank diagnostics and sensitivity checks.
+- **R Scripts:**
+    * [chess_figures.R](scripts/chess_figures.R) generates Figures 1–3;
+    * [cross_country.R](scripts/cross_country.R) runs the cross-country simulations and all diagnostics.
+    * Both use the same R code as the notebook.
+- **Figures:** high-quality copies of Figures 1–3 in `figures/`, available as
+  vector PDFs and 600 dpi PNGs.
+
+Details about each are below.
 
 
-The paper uses probabilistic models of round-robin and rankings-based
-competitions to quantify what counts as reasonable performance given the level
-of competition and the variability of results. It applies these models to the
-Chess Candidates Tournament and the NCAA cross-country championships to assess
-observed performances against those benchmarks. It also examines how competition
-formats and scoring rules shape whether teammates' performances reinforce one
-another or come at each other's expense.
-
-## Contents
-
-This replication package contains:
-
-- **Data:** CSV transcriptions of Tables 1–3 and 5 of the paper in `data/`,
-  described in notebook Section 4 and below.
-- **Quarto notebook:** [analysis.qmd](analysis.qmd) contains the R code
-  reproducing Figures 1–3 and Tables 4–5, together with rank diagnostics
-  and sensitivity checks. Written by Silvio Fanzon and John Fry.
-- **Scripts:** The `/scripts` folder contains
-  [chess_figures.R](scripts/chess_figures.R) for Figures 1–3 and
-  [cross_country.R](scripts/cross_country.R) for the complete cross-country
-  analysis. Both use the same code as the notebook.
-- **Figures:** vector PDFs and 600 dpi PNGs of Figures 1–3 in `figures/`.
-
-The notebook is organised as follows:
+### Notebook guide
 
 | Paper reference | Analysis | Notebook location |
 |---|---|---|
-| Section 2.1, Figure 1 | Performance bounds as a function of draw probability. | Section 4.1: Figure 1 |
-| Section 2.1, Figure 2 | Performance bounds as a function of tournament length. | Section 4.2: Figure 2 |
-| Section 2.2, Figure 3 | Homogeneous and heterogeneous performance bounds. | Section 4.3: Figure 3 |
-| Section 3.3, Table 4 | Simulation and comparison of the three models. | Section 5.4: Comparison of models |
-| Section 3.3, Table 5 | Performance evaluation and sensitivity analysis. | Section 5.5: Performance evaluation |
+| Section 2.1, Figure 1 | Performance bounds as a function of draw probability. | [Figure 1](https://www.silviofanzon.com/sports-benchmarks-code/#sec-chess-figure-1) |
+| Section 2.1, Figure 2 | Performance bounds as a function of tournament length. | [Figure 2](https://www.silviofanzon.com/sports-benchmarks-code/#sec-chess-figure-2) |
+| Section 2.2, Figure 3 | Homogeneous and heterogeneous performance bounds. | [Figure 3](https://www.silviofanzon.com/sports-benchmarks-code/#sec-chess-figure-3) |
+| Section 3.3, Table 4 | Simulation and comparison of the three models. | [Comparison of models](https://www.silviofanzon.com/sports-benchmarks-code/#sec-model-comparison) |
+| Section 3.3, Table 5 | Performance evaluation and sensitivity analysis. | [Performance evaluation](https://www.silviofanzon.com/sports-benchmarks-code/#sec-performance-evaluation) |
 
-## Data
+
+
+### Data
 
 The `data/` folder contains CSV transcriptions of the manuscript tables:
 
@@ -67,7 +74,7 @@ The sources were accessed on 9 December 2026.
 
 
 
-## R scripts and figure outputs
+### R scripts and figure outputs
 
 The `scripts/` folder contains two standalone scripts using the same code as
 the notebook:
@@ -95,33 +102,47 @@ an image file is required.
 When changing a calculation or plot in the notebook, update the corresponding
 script as well so that the two copies remain consistent.
 
+
+
 ## Running the notebook
 
-### Inspect and run individual code blocks
+The notebook is written in [R](https://cran.r-project.org/) and [Quarto](https://quarto.org/). To reproduce the analysis, clone
+or download the complete GitHub repository,
+keeping the repository structure intact.
 
-Open `analysis.qmd` in RStudio or in VS Code with the Quarto and R extensions.
-Run the code blocks in document order. The blocks share an R session. Run the
-shared plot-styling block in Section 5 before the chess figures, and run the
-cross-country setup and normal-model simulation before the rank diagnostics
-and sensitivity checks.
-There is no need to render the entire document to inspect each calculation.
-
-### Render the complete report
-
-Open it in RStudio and run the chunks, or click **Render** to produce an HTML
-report. It requires Quarto, R, MASS, rmarkdown and knitr. To render from this folder:
+To clone the repository, run:
 
 ```sh
-quarto render analysis.qmd
+git clone https://github.com/sfanzon/sports-benchmarks-code.git
+cd sports-benchmarks-code
 ```
 
-With the accompanying `_quarto.yml`, rendering produces `docs/index.html` inside the replication-package folder,
-running all calculations and including their outputs and plots by default.
+You will need R, Quarto and the R packages `MASS`, `knitr` and `rmarkdown`.
+The required R packages can be installed using:
 
-Run code blocks individually to inspect their
-outputs. To render without running the calculations, change `eval: true` to
-`eval: false` under `execute` in the notebook header. 
+```r
+install.packages(c("MASS", "knitr", "rmarkdown"))
+```
 
+
+Open `analysis.qmd` in RStudio or in VS Code with the R and Quarto extensions, and run the code blocks in document order.
+The blocks share an R session:
+run the shared plot-styling block before the chess figures, and the cross-country
+setup and normal-model simulation before the rank diagnostics and sensitivity checks.
+
+To render the complete notebook, run the following command from
+the repository root:
+
+```sh
+quarto render
+```
+
+The rendered notebook is saved as `docs/index.html`. By default,
+rendering executes all calculations and includes their outputs,
+tables and figures.
+
+To render without running the calculations, change
+`eval: true` to `eval: false` in the `analysis.qmd` header.
 
 ## Licence and attribution
 

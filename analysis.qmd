@@ -21,49 +21,45 @@ format:
 
 ## Introduction
 
-This Quarto notebook accompanies the paper:
+This notebook contains the code used to reproduce the computational results of
+the paper below.
 
 > Fry, J., Stevenson, F., Fanzon, S., Serbera, J.-P., & Smales, T. (forthcoming).
 > *Quantifying reasonable performance expectations in (non-traditional) sports*.
 
 [Read the paper](PAPER_URL).
 
-The notebook reproduces the computational results of the paper using R.
-The complete replication package, including the Quarto source,
-standalone R scripts and empirical data, is available on
+The paper uses probabilistic models to benchmark performance in the Chess
+Candidates Tournament and the NCAA cross-country championships. It also
+examines how competition formats and scoring rules affect the relationship
+between teammates’ performances.
+
+The code is written in [R](https://www.r-project.org/) and the analysis is
+presented in a [Quarto](https://quarto.org/) notebook that brings together text,
+code and results.
+
+The notebook source, data, standalone R scripts and figures are available on
 [GitHub](https://github.com/sfanzon/sports-benchmarks-code).
-See @sec-contents for the repository structure and instructions
-for reproducing the analysis.
 
-
-The paper uses probabilistic models of round-robin and rankings-based
-competitions to quantify what counts as reasonable performance given the level
-of competition and the variability of results. It applies these models to the
-Chess Candidates Tournament and the NCAA cross-country championships to assess
-observed performances against those benchmarks. It also examines how competition
-formats and scoring rules shape whether teammates' performances reinforce one
-another or come at each other's expense.
-
-
-
-
-
-## Reproducing the analysis {#sec-contents}
+## Notebook guide {#sec-contents}
 
 The [GitHub repository](https://github.com/sfanzon/sports-benchmarks-code)
-associated with this notebook contains:
+provides the materials needed to reproduce the paper’s computational results:
 
+- **R notebook:** reproduces Figures 1–3 and Tables 4–5 of the paper, with
+  additional rank diagnostics and sensitivity checks. See @sec-notebook-guide
+  for where each result is reproduced.
 - **Data:** CSV files containing the data reported in Tables 1–3 and 5 of the
-  paper, described in notebook @sec-data.
-- **R notebook:** code reproducing Figures 1–3 and Tables 4–5 of the paper, together with additional rank diagnostics and sensitivity checks.
-- **R Scripts:** 
+  paper. See @sec-data for the files and their sources.
+- **R Scripts:** both use the same R code as the notebook
     * [chess_figures.R](scripts/chess_figures.R) generates Figures 1–3;
     * [cross_country.R](scripts/cross_country.R) runs the cross-country simulations and all diagnostics. 
-    * Both use the same R code as the notebook.
 - **Figures:** high-quality copies of Figures 1–3 in `figures/`, available as
   vector PDFs and 600 dpi PNGs.
 
-The notebook is organised as follows:
+For setup and execution instructions, see @sec-running-the-notebook.
+
+### Where to find the results {#sec-notebook-guide}
 
 | Paper reference | Analysis | Notebook location |
 |---|---|---|
@@ -73,7 +69,26 @@ The notebook is organised as follows:
 | Section 3.3, Table 4 | Simulation and comparison of the three models. | @sec-model-comparison |
 | Section 3.3, Table 5 | Performance evaluation and sensitivity analysis. | @sec-performance-evaluation |
 
-### Running the notebook
+### Data {#sec-data}
+
+The paper's empirical data are stored in `data/`:
+
+| File | Paper table | Data source |
+|---|---|---|
+| [candidates_winners_2013_2026.csv](data/candidates_winners_2013_2026.csv) | Table 1 | [Chess.com (2026)](https://www.chess.com/news/view/sindarov-vaishali-win-7-fide-candidates-2026-conclusions) |
+| [candidates_2026_results.csv](data/candidates_2026_results.csv) | Table 2 | [FIDE (2026)](https://candidates2026.fide.com/crosstable) |
+| [fide_ratings_2026_10.csv](data/fide_ratings_2026_10.csv) | Table 3 | [ChessBase (2026)](https://en.chessbase.com/post/fide-ratings-october-2026) |
+| [ncaa_2025_team_scores.csv](data/ncaa_2025_team_scores.csv) | Table 5 | [TFRRS (2025)](https://www.tfrrs.org/results/xc/27301/NCAA_Division_I_Cross_Country_Championships) |
+
+The sources were accessed on 9 December 2026.
+
+For example, the NCAA scores can be loaded from the notebook folder with:
+
+```{r load-data}
+ncaa_scores <- read.csv("data/ncaa_2025_team_scores.csv", fileEncoding = "UTF-8")
+```
+
+## Reproducing the analysis {#sec-running-the-notebook}
 
 The notebook is written in [R](https://cran.r-project.org/) and [Quarto](https://quarto.org/). To reproduce the analysis, clone
 or download the complete
@@ -113,27 +128,6 @@ tables and figures.
 
 To render without running the calculations, change 
 `eval: true` to `eval: false` in the `analysis.qmd` header.
-
-
-## Data {#sec-data}
-
-The paper's empirical data are stored in `data/`:
-
-| File | Paper table | Data source |
-|---|---|---|
-| [candidates_winners_2013_2026.csv](data/candidates_winners_2013_2026.csv) | Table 1 | [Chess.com (2026)](https://www.chess.com/news/view/sindarov-vaishali-win-7-fide-candidates-2026-conclusions) |
-| [candidates_2026_results.csv](data/candidates_2026_results.csv) | Table 2 | [FIDE (2026)](https://candidates2026.fide.com/crosstable) |
-| [fide_ratings_2026_10.csv](data/fide_ratings_2026_10.csv) | Table 3 | [ChessBase (2026)](https://en.chessbase.com/post/fide-ratings-october-2026) |
-| [ncaa_2025_team_scores.csv](data/ncaa_2025_team_scores.csv) | Table 5 | [TFRRS (2025)](https://www.tfrrs.org/results/xc/27301/NCAA_Division_I_Cross_Country_Championships) |
-
-The sources were accessed on 9 December 2026.
-
-For example, the NCAA scores can be loaded from the notebook folder with:
-
-```{r load-data}
-ncaa_scores <- read.csv("data/ncaa_2025_team_scores.csv", fileEncoding = "UTF-8")
-```
-
 
 ## Chess performance bounds {#sec-chess}
 
@@ -311,7 +305,7 @@ again gives the same results.
 
 ```{r setup}
 library(MASS)
-B <- 1000000  # Monte Carlo repetitions for one team's score in a single race
+B <- 1000000      # Monte Carlo repetitions for one team's score in a single race
 n <- 224     # Number of runners in the race
 seed <- 42   # Random seed used for each model
 ```

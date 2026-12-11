@@ -4382,11 +4382,12 @@ window.Quarto = {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-contents" id="toc-sec-contents" class="nav-link" data-scroll-target="#sec-contents"><span class="header-section-number">2</span> Reproducing the analysis</a>
+  <li><a href="#sec-contents" id="toc-sec-contents" class="nav-link" data-scroll-target="#sec-contents"><span class="header-section-number">2</span> Notebook guide</a>
   <ul class="collapse">
-  <li><a href="#running-the-notebook" id="toc-running-the-notebook" class="nav-link" data-scroll-target="#running-the-notebook"><span class="header-section-number">2.1</span> Running the notebook</a></li>
+  <li><a href="#sec-notebook-guide" id="toc-sec-notebook-guide" class="nav-link" data-scroll-target="#sec-notebook-guide"><span class="header-section-number">2.1</span> Where to find the results</a></li>
+  <li><a href="#sec-data" id="toc-sec-data" class="nav-link" data-scroll-target="#sec-data"><span class="header-section-number">2.2</span> Data</a></li>
   </ul></li>
-  <li><a href="#sec-data" id="toc-sec-data" class="nav-link" data-scroll-target="#sec-data"><span class="header-section-number">3</span> Data</a></li>
+  <li><a href="#sec-running-the-notebook" id="toc-sec-running-the-notebook" class="nav-link" data-scroll-target="#sec-running-the-notebook"><span class="header-section-number">3</span> Reproducing the analysis</a></li>
   <li><a href="#sec-chess" id="toc-sec-chess" class="nav-link" data-scroll-target="#sec-chess"><span class="header-section-number">4</span> Chess performance bounds</a>
   <ul class="collapse">
   <li><a href="#sec-chess-figure-1" id="toc-sec-chess-figure-1" class="nav-link" data-scroll-target="#sec-chess-figure-1"><span class="header-section-number">4.1</span> Figure 1</a></li>
@@ -4445,29 +4446,31 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
-<p>This Quarto notebook accompanies the paper:</p>
+<p>This notebook contains the code used to reproduce the computational results of the paper below.</p>
 <blockquote class="blockquote">
 <p>Fry, J., Stevenson, F., Fanzon, S., Serbera, J.-P., &amp; Smales, T. (forthcoming). <em>Quantifying reasonable performance expectations in (non-traditional) sports</em>.</p>
 </blockquote>
 <p><a href="PAPER_URL">Read the paper</a>.</p>
-<p>The notebook reproduces the computational results of the paper using R. The complete replication package, including the Quarto source, standalone R scripts and empirical data, is available on <a href="https://github.com/sfanzon/sports-benchmarks-code">GitHub</a>. See <a href="#sec-contents" class="quarto-xref">Section 2</a> for the repository structure and instructions for reproducing the analysis.</p>
-<p>The paper uses probabilistic models of round-robin and rankings-based competitions to quantify what counts as reasonable performance given the level of competition and the variability of results. It applies these models to the Chess Candidates Tournament and the NCAA cross-country championships to assess observed performances against those benchmarks. It also examines how competition formats and scoring rules shape whether teammates’ performances reinforce one another or come at each other’s expense.</p>
+<p>The paper uses probabilistic models to benchmark performance in the Chess Candidates Tournament and the NCAA cross-country championships. It also examines how competition formats and scoring rules affect the relationship between teammates’ performances.</p>
+<p>The code is written in <a href="https://www.r-project.org/">R</a> and the analysis is presented in a <a href="https://quarto.org/">Quarto</a> notebook that brings together text, code and results.</p>
+<p>The notebook source, data, standalone R scripts and figures are available on <a href="https://github.com/sfanzon/sports-benchmarks-code">GitHub</a>.</p>
 </section>
 <section id="sec-contents" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-contents"><span class="header-section-number">2</span> Reproducing the analysis</h2>
-<p>The <a href="https://github.com/sfanzon/sports-benchmarks-code">GitHub repository</a> associated with this notebook contains:</p>
+<h2 data-number="2" class="anchored" data-anchor-id="sec-contents"><span class="header-section-number">2</span> Notebook guide</h2>
+<p>The <a href="https://github.com/sfanzon/sports-benchmarks-code">GitHub repository</a> provides the materials needed to reproduce the paper’s computational results:</p>
 <ul>
-<li><strong>Data:</strong> CSV files containing the data reported in Tables 1–3 and 5 of the paper, described in notebook <a href="#sec-data" class="quarto-xref">Section 3</a>.</li>
-<li><strong>R notebook:</strong> code reproducing Figures 1–3 and Tables 4–5 of the paper, together with additional rank diagnostics and sensitivity checks.</li>
-<li><strong>R Scripts:</strong>
+<li><strong>R notebook:</strong> reproduces Figures 1–3 and Tables 4–5 of the paper, with additional rank diagnostics and sensitivity checks. See <a href="#sec-notebook-guide" class="quarto-xref">Section 2.1</a> for where each result is reproduced.</li>
+<li><strong>Data:</strong> CSV files containing the data reported in Tables 1–3 and 5 of the paper. See <a href="#sec-data" class="quarto-xref">Section 2.2</a> for the files and their sources.</li>
+<li><strong>R Scripts:</strong> both use the same R code as the notebook
 <ul>
 <li><a href="scripts/chess_figures.R">chess_figures.R</a> generates Figures 1–3;</li>
 <li><a href="scripts/cross_country.R">cross_country.R</a> runs the cross-country simulations and all diagnostics.</li>
-<li>Both use the same R code as the notebook.</li>
 </ul></li>
 <li><strong>Figures:</strong> high-quality copies of Figures 1–3 in <code>figures/</code>, available as vector PDFs and 600 dpi PNGs.</li>
 </ul>
-<p>The notebook is organised as follows:</p>
+<p>For setup and execution instructions, see <a href="#sec-running-the-notebook" class="quarto-xref">Section 3</a>.</p>
+<section id="sec-notebook-guide" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="sec-notebook-guide"><span class="header-section-number">2.1</span> Where to find the results</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -4509,23 +4512,9 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<section id="running-the-notebook" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="running-the-notebook"><span class="header-section-number">2.1</span> Running the notebook</h3>
-<p>The notebook is written in <a href="https://cran.r-project.org/">R</a> and <a href="https://quarto.org/">Quarto</a>. To reproduce the analysis, clone or download the complete <a href="https://github.com/sfanzon/sports-benchmarks-code">GitHub repository</a>, keeping the repository structure intact.</p>
-<p>To clone the repository, run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sfanzon/sports-benchmarks-code.git</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sports-benchmarks-code</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You will need R, Quarto and the R packages <code>MASS</code>, <code>knitr</code> and <code>rmarkdown</code>. The required R packages can be installed using:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;MASS&quot;</span>, <span class="st">&quot;knitr&quot;</span>, <span class="st">&quot;rmarkdown&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Open <code>analysis.qmd</code> in RStudio or in VS Code with the R and Quarto extensions, and run the code blocks in document order. The blocks share an R session: run the shared plot-styling block before the chess figures, and the cross-country setup and normal-model simulation before the rank diagnostics and sensitivity checks.</p>
-<p>To render the complete notebook, run the following command from the repository root:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The rendered notebook is saved as <code>docs/index.html</code>. By default, rendering executes all calculations and includes their outputs, tables and figures.</p>
-<p>To render without running the calculations, change <code>eval: true</code> to <code>eval: false</code> in the <code>analysis.qmd</code> header.</p>
 </section>
-</section>
-<section id="sec-data" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="sec-data"><span class="header-section-number">3</span> Data</h2>
+<section id="sec-data" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="sec-data"><span class="header-section-number">2.2</span> Data</h3>
 <p>The paper’s empirical data are stored in <code>data/</code>:</p>
 <table class="caption-top table">
 <thead>
@@ -4561,8 +4550,23 @@ window.Quarto = {
 <p>The sources were accessed on 9 December 2026.</p>
 <p>For example, the NCAA scores can be loaded from the notebook folder with:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ncaa_scores <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/ncaa_2025_team_scores.csv&quot;</span>, <span class="at">fileEncoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ncaa_scores <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/ncaa_2025_team_scores.csv&quot;</span>, <span class="at">fileEncoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+</section>
+<section id="sec-running-the-notebook" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-running-the-notebook"><span class="header-section-number">3</span> Reproducing the analysis</h2>
+<p>The notebook is written in <a href="https://cran.r-project.org/">R</a> and <a href="https://quarto.org/">Quarto</a>. To reproduce the analysis, clone or download the complete <a href="https://github.com/sfanzon/sports-benchmarks-code">GitHub repository</a>, keeping the repository structure intact.</p>
+<p>To clone the repository, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sfanzon/sports-benchmarks-code.git</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sports-benchmarks-code</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You will need R, Quarto and the R packages <code>MASS</code>, <code>knitr</code> and <code>rmarkdown</code>. The required R packages can be installed using:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;MASS&quot;</span>, <span class="st">&quot;knitr&quot;</span>, <span class="st">&quot;rmarkdown&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open <code>analysis.qmd</code> in RStudio or in VS Code with the R and Quarto extensions, and run the code blocks in document order. The blocks share an R session: run the shared plot-styling block before the chess figures, and the cross-country setup and normal-model simulation before the rank diagnostics and sensitivity checks.</p>
+<p>To render the complete notebook, run the following command from the repository root:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rendered notebook is saved as <code>docs/index.html</code>. By default, rendering executes all calculations and includes their outputs, tables and figures.</p>
+<p>To render without running the calculations, change <code>eval: true</code> to <code>eval: false</code> in the <code>analysis.qmd</code> header.</p>
 </section>
 <section id="sec-chess" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="sec-chess"><span class="header-section-number">4</span> Chess performance bounds</h2>
@@ -4731,7 +4735,7 @@ n\mu\pm1.96\sqrt{n\sigma^2}\,.
 <p>The <code>MASS</code> package in <code>R</code> is used to generate multivariate normal samples. Here, <code>B</code> is the number of Monte Carlo repetitions used to estimate the distribution of one team’s score in a single race, and <code>n</code> is the number of runners in the race. We set the random seed to 42 before each simulation so that running the code again gives the same results.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">1000000</span>  <span class="co"># Monte Carlo repetitions for one team&#39;s score in a single race</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">1000000</span>      <span class="co"># Monte Carlo repetitions for one team&#39;s score in a single race</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">224</span>     <span class="co"># Number of runners in the race</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>seed <span class="ot">&lt;-</span> <span class="dv">42</span>   <span class="co"># Random seed used for each model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>

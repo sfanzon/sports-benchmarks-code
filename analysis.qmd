@@ -1,10 +1,10 @@
 ---
 title: "Quantifying reasonable performance expectations in (non-traditional) sports"
-subtitle: "Replication R notebook"
+subtitle: "Replication notebook"
 author:
   - "Silvio Fanzon"
   - "John Fry"
-date: "2026-11-4"
+date: "2026-12-9"
 date-format: "D MMMM YYYY"
 from: markdown+tex_math_single_backslash
 execute:
@@ -15,21 +15,25 @@ format:
     embed-resources: true
     toc: true
     toc-title: "On this page"
-    toc-depth: 2
+    toc-depth: 3
     code-copy: true
 ---
 
 ## Introduction
 
-This replication package accompanies the paper:
+This Quarto notebook accompanies the paper:
 
 > Fry, J., Stevenson, F., Fanzon, S., Serbera, J.-P., & Smales, T. (forthcoming).
 > *Quantifying reasonable performance expectations in (non-traditional) sports*.
 
-Paper versions:  (I will Replace `ARXIV_ID` and `DOI` when available)
+[Read the paper](PAPER_URL).
 
-- [arXiv version](https://arxiv.org/abs/ARXIV_ID)
-- [published version](https://doi.org/DOI)
+The notebook reproduces the computational results of the paper using R.
+The complete replication package, including the Quarto source,
+standalone R scripts and empirical data, is available on
+[GitHub](https://github.com/sfanzon/sports-benchmarks-code).
+See @sec-contents for the repository structure and instructions
+for reproducing the analysis.
 
 
 The paper uses probabilistic models of round-robin and rankings-based
@@ -40,65 +44,89 @@ observed performances against those benchmarks. It also examines how competition
 formats and scoring rules shape whether teammates' performances reinforce one
 another or come at each other's expense.
 
-The source of this notebook and the full replication package, including R scripts, data and figures, are available in the [GitHub repository](https://github.com/sfanzon/sports-benchmarks-code).
 
 
-## Contents
 
-This replication package contains:
+
+## Reproducing the analysis {#sec-contents}
+
+The [GitHub repository](https://github.com/sfanzon/sports-benchmarks-code)
+associated with this notebook contains:
 
 - **Data:** CSV files containing the data reported in Tables 1–3 and 5 of the
   paper, described in notebook @sec-data.
-- **R notebook:** code reproducing Figures 1–3 and the Monte Carlo results in
-  Table 4, together with additional rank diagnostics and sensitivity checks.
-- **Scripts:** [chess_figures.R](scripts/chess_figures.R) generates Figures 1–3;
-  [cross_country.R](scripts/cross_country.R) runs both cross-country models and
-  all diagnostics. Both use the same R code as the notebook.
+- **R notebook:** code reproducing Figures 1–3 and Tables 4–5 of the paper, together with additional rank diagnostics and sensitivity checks.
+- **R Scripts:** 
+    * [chess_figures.R](scripts/chess_figures.R) generates Figures 1–3;
+    * [cross_country.R](scripts/cross_country.R) runs the cross-country simulations and all diagnostics. 
+    * Both use the same R code as the notebook.
 - **Figures:** high-quality copies of Figures 1–3 in `figures/`, available as
   vector PDFs and 600 dpi PNGs.
 
-The analyses are organised as follows:
+The notebook is organised as follows:
 
 | Paper reference | Analysis | Notebook location |
 |---|---|---|
-| Section 2.1, Figure 1 | Plotting the bounds from equation (2), varying the draw probability with 14 games. | @sec-chess-figure-1 |
-| Section 2.1, Figure 2 | Plotting the bounds from equation (2), varying the number of games with draw probability 0.794. | @sec-chess-figure-2 |
-| Section 2.2, Figure 3 | Plotting the homogeneous and heterogeneous bounds from equations (2) and (4). | @sec-chess-figure-3 |
-| Section 3.3, Table 4, normal-model row | Monte Carlo mean and central 95% score interval. | @sec-normal-model |
-| Section 3.3, Table 4, discrete-uniform row | Monte Carlo mean and central 95% score interval. | @sec-uniform-model |
-| Section 3.3, robustness checks for Tables 4–5 | Count inadmissible rounded ranks and ties; assess how resolving ties affects score benchmarks and the classifications of the 32 observed teams. | @sec-rank-sensitivity |
+| Section 2.1, Figure 1 | Performance bounds as a function of draw probability. | @sec-chess-figure-1 |
+| Section 2.1, Figure 2 | Performance bounds as a function of tournament length. | @sec-chess-figure-2 |
+| Section 2.2, Figure 3 | Homogeneous and heterogeneous performance bounds. | @sec-chess-figure-3 |
+| Section 3.3, Table 4 | Simulation and comparison of the three models. | @sec-model-comparison |
+| Section 3.3, Table 5 | Performance evaluation and sensitivity analysis. | @sec-performance-evaluation |
 
-## Running the notebook
+### Running the notebook
 
-The code is written in [R](https://cran.r-project.org/), which is free to download.
-Download the full replication package so that the notebook, scripts and `data/`
-folder remain together. You will need R, Quarto and the R packages `MASS`,
-`knitr` and `rmarkdown`.
+The notebook is written in [R](https://cran.r-project.org/) and [Quarto](https://quarto.org/). To reproduce the analysis, clone
+or download the complete
+[GitHub repository](https://github.com/sfanzon/sports-benchmarks-code),
+keeping the repository structure intact.
 
-Open `analysis.qmd` in RStudio, or in VS Code with the R and Quarto extensions,
-and run the code blocks in document order. The blocks share an R session:
+To clone the repository, run:
+
+```sh
+git clone https://github.com/sfanzon/sports-benchmarks-code.git
+cd sports-benchmarks-code
+```
+
+You will need R, Quarto and the R packages `MASS`, `knitr` and `rmarkdown`.
+The required R packages can be installed using:
+
+```r
+install.packages(c("MASS", "knitr", "rmarkdown"))
+```
+
+
+Open `analysis.qmd` in RStudio or in VS Code with the R and Quarto extensions, and run the code blocks in document order. 
+The blocks share an R session:
 run the shared plot-styling block before the chess figures, and the cross-country
 setup and normal-model simulation before the rank diagnostics and sensitivity checks.
 
-To produce the HTML report, run the following command from the replication-package folder:
+To render the complete notebook, run the following command from
+the repository root:
 
 ```sh
-quarto render analysis.qmd
+quarto render
 ```
 
-The report is saved as `docs/index.html` inside the replication-package folder.
-By default, rendering runs all calculations and includes their outputs and plots.
-To render without running the calculations, change `eval: true` to `eval: false`
-in the notebook header.
+The rendered notebook is saved as `docs/index.html`. By default,
+rendering executes all calculations and includes their outputs,
+tables and figures.
+
+To render without running the calculations, change 
+`eval: true` to `eval: false` in the `analysis.qmd` header.
+
 
 ## Data {#sec-data}
 
 The paper's empirical data are stored in `data/`:
 
-- `candidates_winners_2013_2026.csv`: Candidates winners and scores (Table 1).
-- `candidates_2026_results.csv`: 2026 Candidates standings and scores (Table 2).
-- `fide_ratings_2026_10.csv`: October 2026 FIDE ratings (Table 3).
-- `ncaa_2025_team_scores.csv`: observed NCAA team scores (Table 5).
+| File | Paper table | Data source |
+|---|---|---|
+| [candidates_winners_2013_2026.csv](data/candidates_winners_2013_2026.csv) | Table 1 | [Chess.com (2026)](https://www.chess.com/news/view/sindarov-vaishali-win-7-fide-candidates-2026-conclusions) |
+| [candidates_2026_results.csv](data/candidates_2026_results.csv) | Table 2 | [FIDE (2026)](https://candidates2026.fide.com/crosstable) |
+| [fide_ratings_2026_10.csv](data/fide_ratings_2026_10.csv) | Table 3 | [ChessBase (2026)](https://en.chessbase.com/post/fide-ratings-october-2026) |
+| [ncaa_2025_team_scores.csv](data/ncaa_2025_team_scores.csv) | Table 5 | [TFRRS (2025)](https://www.tfrrs.org/results/xc/27301/NCAA_Division_I_Cross_Country_Championships) |
+
+The sources were accessed on 9 December 2026.
 
 For example, the NCAA scores can be loaded from the notebook folder with:
 
@@ -125,9 +153,13 @@ The outputs are 7 by 5 inches; PNG files are 4200 by 3000 pixels (600 dpi).
 | Figure 2 | [Download PDF](figures/figure-2.pdf) | [Download PNG](figures/figure-2.png) |
 | Figure 3 | [Download PDF](figures/figure-3.pdf) | [Download PNG](figures/figure-3.png) |
 
+We define a common colour palette and two plotting helper functions to ensure consistent graphical formatting across the chess figures.
+
 ```{r chess-plot-style}
+# Colour palette for the chess figures
 chess_colours <- c(blue = "#0072B2", orange = "#D55E00")
 
+# Initialise a common plotting frame with consistent styling
 chess_plot_frame <- function(x, ylim, xlab, x_ticks, y_ticks, yaxs = "i") {
   old_par <- par(mar = c(4.4, 4.5, 3.2, 1), family = "sans",
                  cex = 1, cex.axis = 0.95, cex.lab = 1.05,
@@ -144,6 +176,7 @@ chess_plot_frame <- function(x, ylim, xlab, x_ticks, y_ticks, yaxs = "i") {
   invisible(old_par)
 }
 
+# Add a horizontal legend above the plotting area
 chess_plot_legend <- function(labels, cex = 0.95) {
   legend("top", inset = c(0, -0.19), xpd = NA, horiz = TRUE,
          legend = labels, col = chess_colours, lty = c(1, 2), lwd = 2,
@@ -255,13 +288,16 @@ par(old_par)
 
 ## Cross-country simulations
 
-The following subsections reproduce the Monte Carlo mean team scores and 95%
-confidence intervals reported in Table 4 of the paper under the normal model
-(@sec-normal-model) and the discrete-uniform model (@sec-uniform-model).
-We also check invalid ranks and the effects of rounding.
-The sensitivity analysis in @sec-rank-sensitivity examines whether resolving
-tied ranks by forward staggering changes these benchmarks or the classifications
-of the 32 observed teams in Table 5.
+The following subsections reproduce the three models considered in
+Section 3.3 of the paper: the normal model (@sec-normal-model),
+the normal model with ties removed (@sec-rank-sensitivity), and
+the discrete-uniform model (@sec-uniform-model).
+
+We compare their simulated mean team scores and central 95% prediction
+intervals in @sec-model-comparison, reproducing Table 4 of the paper.
+We then evaluate the performance of the 32 observed NCAA teams in
+@sec-performance-evaluation, reproducing Table 5 and assessing the
+sensitivity of the classifications to the removal of ties.
 
 The complete cross-country analysis, including the discrete-uniform comparison
 and all diagnostics, is also saved in [cross_country.R](scripts/cross_country.R).
@@ -281,7 +317,7 @@ seed <- 42   # Random seed used for each model
 ```
 
 
-### Cross-country: normal model {#sec-normal-model}
+### Normal model {#sec-normal-model}
 
 The paper illustrates the normal model proposed in Section 3
 with an application to the 2025 United States
@@ -320,6 +356,9 @@ where
 \qquad
 \sigma_{12}=\frac{n^2-8n+\frac72}{4(4.9)^2} \,.
 \]
+Here $\sigma$ denotes the common standard deviation of individual
+finishing ranks, and $\sigma_{12}=\operatorname{Cov}(r_1,r_2)$ denotes
+the common covariance between the ranks of distinct teammates.
 These parameters are specified in equations (5), (6) and (9) in the paper.
 
 The code implements the Monte Carlo procedure described in Section 3.3. For
@@ -333,7 +372,7 @@ S=\sum_{j=1}^{5}\operatorname{round}(r_{(j)}) \,.
 We repeat this procedure independently $B=1{,}000{,}000$ times to estimate the
 distribution of one team's score in a single race. The sample mean estimates
 the expected team score, while the empirical 2.5th and 97.5th percentiles give
-a central 95% confidence interval. These are the quantities reported in the
+a central 95% prediction interval. These are the quantities reported in the
 normal-model row of Table 4.
 
 In the code below, `mvrnorm()` from the `MASS` package generates the `B` rank
@@ -363,47 +402,11 @@ for (i in seq_len(B)) {
   scoring_ranks <- sorted_ranks[1:5]
   team_scores_normal[i] <- sum(round(scoring_ranks))
 }
-
-# Mean score and endpoints of the central 95% score interval
-c(mean = mean(team_scores_normal),
-  quantile(team_scores_normal, c(0.025, 0.975)))
 ```
 
-These results reproduce the normal-model row of Table 4 in the paper. 
-The simulated mean team score is 552.25, and the central 95% score 
-interval runs from 331 to 774
-points, given by the 2.5th and 97.5th percentiles of the simulated scores.
-Lower scores indicate better performance.
-
-### Cross-country: discrete-uniform model {#sec-uniform-model}
-
-Sample seven distinct ranks from 1 to 224 without replacement, then sum the
-lowest five. This represents a uniformly selected team from the field. Unlike
-the normal model, it does not assume positively correlated teammates.
-
-```{r uniform-model}
-# Set the seed for reproducibility
-set.seed(seed)
-
-# Simulate B team scores by drawing seven distinct ranks and summing the lowest five
-team_scores_uniform <- replicate(B, {
-  ranks <- sample.int(n, 7, replace = FALSE)
-  sum(sort(ranks)[1:5])
-})
-
-# Report the mean and endpoints of the central 95% score interval
-c(mean = mean(team_scores_uniform), 
-  quantile(team_scores_uniform, c(0.025, 0.975)))
-```
-
-These results reproduce the discrete-uniform row of Table 4 in the paper.
-The simulated mean team score is 422.06, and the
-central 95% score interval runs from 180 to 701 points, given by the 2.5th
-and 97.5th percentiles of the simulated scores. Lower scores indicate better
-performance.
 
 
-### Robustness checks: inadmissible ranks and ties {#sec-rank-sensitivity}
+### Normal model with ties removed {#sec-rank-sensitivity}
 
 To assess the robustness of the normal-model benchmarks in Table 4, we check
 the simulated ranks for inadmissible values and ties after rounding. The
@@ -478,54 +481,166 @@ for (i in seq_len(B)) {
 }
 ```
 
-The output below compares the original and corrected benchmarks and reports
-the changes in the mean score and the two interval endpoints.
+### Discrete-uniform model {#sec-uniform-model}
 
-```{r tie-resolution-comparison}
+Sample seven distinct ranks from 1 to 224 without replacement, then sum the
+lowest five. This represents a uniformly selected team from the field. Unlike
+the normal model, it does not assume positively correlated teammates.
+
+```{r uniform-model}
+# Set the seed for reproducibility
+set.seed(seed)
+
+# Simulate B team scores by drawing seven distinct ranks and summing the lowest five
+team_scores_uniform <- replicate(B, {
+  ranks <- sample.int(n, 7, replace = FALSE)
+  sum(sort(ranks)[1:5])
+})
+```
+
+
+
+
+
+### Comparison of models (Table 4) {#sec-model-comparison}
+
+We compare the three models using their simulated mean team scores
+and central 95% prediction intervals, given by the empirical 2.5th
+and 97.5th percentiles of the simulated score distributions.
+
+```{r model-comparison}
+# Compute the prediction intervals for the three models
 original_interval <- quantile(team_scores_normal, c(0.025, 0.975))
 corrected_interval <- quantile(team_scores_forward, c(0.025, 0.975))
+uniform_interval <- quantile(team_scores_uniform, c(0.025, 0.975))
 
-data.frame(
-  method = c("Original rounding (Table 4)", "Ties resolved", "Change"),
-  mean = c(mean(team_scores_normal), mean(team_scores_forward),
-           mean(team_scores_forward) - mean(team_scores_normal)),
-  lower = c(original_interval[1], corrected_interval[1],
-            corrected_interval[1] - original_interval[1]),
-  upper = c(original_interval[2], corrected_interval[2],
-            corrected_interval[2] - original_interval[2]),
-  row.names = NULL
+# Format the prediction intervals
+format_interval <- function(interval) {
+  sprintf("(%g, %g)", interval[1], interval[2])
+}
+
+# Reproduce Table 4
+table4 <- data.frame(
+  Model = c(
+    "Normal distribution (competitive balance)",
+    "Normal distribution (ties removed)",
+    "Discrete uniform distribution (without replacement)"
+  ),
+  Mean = c(
+    mean(team_scores_normal),
+    mean(team_scores_forward),
+    mean(team_scores_uniform)
+  ),
+  Interval = c(
+    format_interval(original_interval),
+    format_interval(corrected_interval),
+    format_interval(uniform_interval)
+  )
+)
+
+knitr::kable(
+  table4,
+  digits = 2,
+  col.names = c("Model", "Mean", "95% prediction interval")
 )
 ```
 
-As reported in Section 3.3, resolving ties increased the mean score by
-approximately 1.1 points and both endpoints of the central 95% score interval
-by one point.
+The differences between the models reflect the greater variability
+of individual finishing ranks under the discrete-uniform model
+and the positive dependence between teammates under the normal
+model. Both factors explain why selecting the five best finishers
+from a team of seven yields lower expected scores under the
+uniform model.
 
-Finally, we check whether using the corrected interval changes the performance
-classifications of the 32 observed teams in Table 5. Lower scores indicate
-better performance: a score below the lower endpoint is above expectations,
-a score above the upper endpoint is below expectations, and scores at or
-between the endpoints are within expectations.
+Following the paper, we use the prediction interval from the normal
+model to define reasonable performance expectations under competitive
+balance, as this model accounts for the positive within-team
+dependence discussed in Section 3.2 of the paper.
 
-```{r tie-resolution-classifications}
-ncaa_scores <- read.csv("data/ncaa_2025_team_scores.csv", fileEncoding = "UTF-8")
-observed_scores <- ncaa_scores$score
+Removing ties increases the simulated mean score by approximately
+1.1 points and both endpoints of the central 95% prediction interval
+by one point. The benchmarks are therefore largely insensitive
+to the removal of ties.
 
+
+
+### Performance evaluation (Table 5) {#sec-performance-evaluation}
+
+We evaluate the performance of the 32 teams competing in the 2025
+NCAA cross-country championships using the prediction interval from
+the normal model in Table 4.
+
+Lower scores indicate better performance. Scores below the lower
+endpoint indicate performance above expectations, scores above the
+upper endpoint indicate performance below expectations, and scores
+within the interval indicate performance in line with expectations.
+
+```{r performance-evaluation}
+# Classify team scores relative to a prediction interval
 classify_scores <- function(scores, interval) {
-  ifelse(scores < interval[1], "Above expectations",
-         ifelse(scores > interval[2], "Below expectations", "Within expectations"))
+  ifelse(
+    scores < interval[1], "Above expectations",
+    ifelse(
+      scores > interval[2], "Below expectations",
+      "Within expectations"
+    )
+  )
 }
 
-original_classification <- classify_scores(observed_scores, original_interval)
-corrected_classification <- classify_scores(observed_scores, corrected_interval)
+# Classify the observed NCAA team scores
+observed_scores <- ncaa_scores$score
+original_classification <- classify_scores(
+  observed_scores, original_interval
+)
 
-c(teams_checked = length(observed_scores),
-  changed_classifications = sum(original_classification != corrected_classification))
+# Reproduce Table 5
+table5 <- data.frame(
+  Team = ncaa_scores$team,
+  Score = observed_scores,
+  Performance = original_classification
+)
+
+knitr::kable(table5)
 ```
 
-Section 3.3 reports that all 32 teams retained their classifications. Although
-ties were frequent, resolving them had little effect on the benchmarks and
-left the conclusions for the observed teams unchanged.
+The overall distribution of performance classifications is:
+
+```{r performance-summary}
+table(factor(
+  original_classification,
+  levels = c(
+    "Above expectations",
+    "Within expectations",
+    "Below expectations"
+  )
+))
+```
+
+Ten teams perform above expectations and the remaining 22 perform
+within expectations. None performs below expectations.
+
+**Sensitivity to the removal of ties.** We finally assess whether
+using the prediction interval from the normal model with ties
+removed changes the classifications of the observed teams.
+
+```{r tie-resolution-classifications}
+corrected_classification <- classify_scores(
+  observed_scores, corrected_interval
+)
+
+c(
+  teams_checked = length(observed_scores),
+  changed_classifications = sum(
+    original_classification != corrected_classification
+  )
+)
+```
+
+Although ties are frequent in the normal model, resolving them has
+little effect on the performance benchmarks and leaves the
+classifications of all 32 observed teams unchanged.
+
+
 
 
 ## Software versions
@@ -534,10 +649,16 @@ left the conclusions for the observed teams unchanged.
 sessionInfo()
 ```
 
-## Citation
 
-If you use this notebook, please cite the accompanying paper listed in the
-introduction. [Download the BibTeX citation](citation.bib){download="citation.bib"}
+## Licence and attribution
+
+The code is licensed under the [MIT Licence](https://opensource.org/license/mit).
+The notebook text and original figures are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Please credit Silvio Fanzon and John Fry as the notebook authors
+and cite the accompanying paper when using this work: 
+download the [BibTeX citation](citation.bib){download="citation.bib"}
 or copy it below:
 
 ```bibtex
@@ -551,12 +672,4 @@ or copy it below:
 }
 ```
 
-## License & attribution
-
-This notebook and its code are licensed under the
-[Creative Commons Attribution-NonCommercial 4.0 International License
-(CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
-You may share and adapt them for noncommercial purposes with appropriate
-attribution, a link to the licence, and an indication of any changes.
-Please credit the accompanying paper and Silvio Fanzon and John Fry as the notebook authors.
-Third-party data remain subject to their source terms.
+Third-party data remain subject to their respective source terms.

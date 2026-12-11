@@ -1,7 +1,7 @@
 # Complete cross-country analysis from analysis.qmd, in notebook order.
-# Run from the replication-package folder: Rscript scripts/cross_country.R
+# Run from the repository root: Rscript scripts/cross_country.R
 # Requires MASS and data/ncaa_2025_team_scores.csv.
-# Runs both million-repetition simulations and all rank/score sensitivity checks.
+# Reproduces Tables 4–5, rank diagnostics and sensitivity checks.
 
 # Observed NCAA team scores
 ncaa_scores <- read.csv("data/ncaa_2025_team_scores.csv", fileEncoding = "UTF-8")
@@ -12,7 +12,7 @@ B <- 1000000  # Monte Carlo repetitions for one team's score in a single race
 n <- 224     # Number of runners in the race
 seed <- 42   # Random seed used for each model
 
-# Normal-model scores
+# Normal model
 # Mean vector and covariance matrix for the seven teammates
 mu <- rep((n + 1) / 2, 7)
 sigma <- (n + 1) / 9.8
@@ -35,24 +35,6 @@ for (i in seq_len(B)) {
   team_scores_normal[i] <- sum(round(scoring_ranks))
 }
 
-# Mean score and endpoints of the central 95% score interval
-c(mean = mean(team_scores_normal),
-  quantile(team_scores_normal, c(0.025, 0.975)))
-
-# Discrete-uniform comparison
-# Set the seed for reproducibility
-set.seed(seed)
-
-# Simulate B team scores by drawing seven distinct ranks and summing the lowest five
-team_scores_uniform <- replicate(B, {
-  ranks <- sample.int(n, 7, replace = FALSE)
-  sum(sort(ranks)[1:5])
-})
-
-# Report the mean and endpoints of the central 95% score interval
-c(mean = mean(team_scores_uniform),
-  quantile(team_scores_uniform, c(0.025, 0.975)))
-
 # Rank diagnostics
 # Initialise the counts of inadmissible ranks and teams containing ties
 out_of_range_entries <- 0
@@ -70,10 +52,10 @@ for (i in seq_len(B)) {
 }
 
 # Report the counts and the percentage of teams containing ties
-c(inadmissible_rounded_ranks = out_of_range_entries,
+print(c(inadmissible_rounded_ranks = out_of_range_entries,
   total_ranks = length(ranks),
   teams_with_ties = teams_with_ties,
-  percentage_of_teams_with_ties = 100 * teams_with_ties / B)
+  percentage_of_teams_with_ties = 100 * teams_with_ties / B))
 
 # Forward staggering
 forward_stagger <- function(team_ranks, n) {
@@ -93,7 +75,7 @@ forward_stagger <- function(team_ranks, n) {
   corrected
 }
 
-# Simulate scores with ties resolved
+# Normal model with ties removed
 team_scores_forward <- numeric(B)
 
 for (i in seq_len(B)) {
@@ -101,35 +83,97 @@ for (i in seq_len(B)) {
   team_scores_forward[i] <- sum(corrected_ranks[1:5])
 }
 
-# Compare the original and corrected benchmarks
+# Discrete-uniform model
+# Set the seed for reproducibility
+set.seed(seed)
+
+# Simulate B team scores by drawing seven distinct ranks and summing the lowest five
+team_scores_uniform <- replicate(B, {
+  ranks <- sample.int(n, 7, replace = FALSE)
+  sum(sort(ranks)[1:5])
+})
+
+# Comparison of models (Table 4)
+# Compute the prediction intervals for the three models
 original_interval <- quantile(team_scores_normal, c(0.025, 0.975))
 corrected_interval <- quantile(team_scores_forward, c(0.025, 0.975))
+uniform_interval <- quantile(team_scores_uniform, c(0.025, 0.975))
 
-data.frame(
-  method = c("Original rounding (Table 4)", "Ties resolved", "Change"),
-  mean = c(mean(team_scores_normal), mean(team_scores_forward),
-           mean(team_scores_forward) - mean(team_scores_normal)),
-  lower = c(original_interval[1], corrected_interval[1],
-            corrected_interval[1] - original_interval[1]),
-  upper = c(original_interval[2], corrected_interval[2],
-            corrected_interval[2] - original_interval[2]),
-  row.names = NULL
-)
-
-# Check the 32 observed team classifications
-ncaa_scores <- read.csv("data/ncaa_2025_team_scores.csv", fileEncoding = "UTF-8")
-observed_scores <- ncaa_scores$score
-
-classify_scores <- function(scores, interval) {
-  ifelse(scores < interval[1], "Above expectations",
-         ifelse(scores > interval[2], "Below expectations", "Within expectations"))
+# Format the prediction intervals
+format_interval <- function(interval) {
+  sprintf("(%g, %g)", interval[1], interval[2])
 }
 
-original_classification <- classify_scores(observed_scores, original_interval)
-corrected_classification <- classify_scores(observed_scores, corrected_interval)
+# Reproduce Table 4
+table4 <- data.frame(
+  Model = c(
+    "Normal distribution (competitive balance)",
+    "Normal distribution (ties removed)",
+    "Discrete uniform distribution (without replacement)"
+  ),
+  Mean = c(
+    mean(team_scores_normal),
+    mean(team_scores_forward),
+    mean(team_scores_uniform)
+  ),
+  Interval = c(
+    format_interval(original_interval),
+    format_interval(corrected_interval),
+    format_interval(uniform_interval)
+  )
+)
 
-c(teams_checked = length(observed_scores),
-  changed_classifications = sum(original_classification != corrected_classification))
+table4_display <- table4
+table4_display$Mean <- sprintf("%.2f", table4$Mean)
+names(table4_display)[3] <- "95% prediction interval"
 
-# Software versions
-sessionInfo()
+print(table4_display, row.names = FALSE)
+
+# Performance evaluation (Table 5)
+# Classify team scores relative to a prediction interval
+classify_scores <- function(scores, interval) {
+  ifelse(
+    scores < interval[1], "Above expectations",
+    ifelse(
+      scores > interval[2], "Below expectations",
+      "Within expectations"
+    )
+  )
+}
+
+# Classify the observed NCAA team scores
+observed_scores <- ncaa_scores$score
+original_classification <- classify_scores(
+  observed_scores, original_interval
+)
+
+# Reproduce Table 5
+table5 <- data.frame(
+  Team = ncaa_scores$team,
+  Score = observed_scores,
+  Performance = original_classification
+)
+
+print(table5, row.names = FALSE)
+
+# Performance summary
+print(table(factor(
+  original_classification,
+  levels = c(
+    "Above expectations",
+    "Within expectations",
+    "Below expectations"
+  )
+)))
+
+# Sensitivity to the removal of ties
+corrected_classification <- classify_scores(
+  observed_scores, corrected_interval
+)
+
+print(c(
+  teams_checked = length(observed_scores),
+  changed_classifications = sum(
+    original_classification != corrected_classification
+  )
+))
